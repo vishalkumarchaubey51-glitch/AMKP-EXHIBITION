@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* ── AMKP Exhibition Design System (faithful to reference architecture) ── */
+:root {
+  --ds-surface: #ffffff;
+  --ds-subtle: #fbfcfb;
+  --ds-track: #f2f3f2;
+  --home-panel: #f2f1ec;
+  --home-stage: #f3f1ed;
+  --home-soft: #d9d6cf;
+  --home-footer: #000c07;
+  --ds-canvas: #070808;
+  --ds-studio: #16181c;
+  --ds-studio-card: #1b1d22;
+  --ds-studio-line: #2a2e36;
+
+  --ds-green-500: #16a765;
+  --ds-green-600: #12935a;
+  --ds-green-700: #1f6a4a;
+  --ds-green-100: #ebf7f1;
+  --ds-green-200: #cdebdb;
+  --ds-green-50: #f3faf6;
+  --ds-selection: #3ed68e;
+
+  --ds-ink: #1c1f1e;
+  --ds-body: #5f6563;
+  --home-dim: #71717b;
+  --ds-muted: #8a908d;
+  --ds-disabled: #c3c8c6;
+
+  --ds-border: #e3e6e4;
+  --ds-border-strong: #d3d7d5;
+  --home-mark: #dce3fe;
+
+  --home-max: 1440px;
+  --home-gutter: clamp(20px, 3.4vw, 48px);
+  --home-section-gap: clamp(72px, 8.4vw, 120px);
+
+  --font-display: "Commissioner", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ds-surface);
+    color: var(--ds-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--ds-selection);
+    color: #052616;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "FLAR" 100;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.home-container {
+  max-width: var(--home-max);
+  margin: 0 auto;
+  padding-left: var(--home-gutter);
+  padding-right: var(--home-gutter);
+}
+
+/* ── Sticky Top Header ── */
+.amkp-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 58px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(227, 230, 228, 0.7);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.amkp-header--scrolled {
+  border-bottom-color: var(--ds-border);
+  box-shadow: 0 1px 12px rgba(28, 31, 30, 0.04);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ds-green-500);
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-radius: 8px;
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--ds-green-600);
+  box-shadow: 0 4px 14px rgba(22, 167, 101, 0.26);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ds-ink);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px rgba(28, 31, 30, 0.12), 0 1px 2px rgba(28, 31, 30, 0.06);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  cursor: pointer;
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 1px rgba(28, 31, 30, 0.24), 0 4px 14px rgba(28, 31, 30, 0.08);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #ffffff;
+  color: var(--ds-ink);
+  border: 1px solid var(--ds-border);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  border-radius: 8px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: var(--ds-border-strong);
+  background: var(--ds-subtle);
+}
+
+/* ── Hero Ambient Glow & Gradient Frame ── */
+.hero-glow {
+  position: absolute;
+  inset: -4% 4% 12% 4%;
+  border-radius: 40px;
+  background: linear-gradient(200deg, rgba(22, 167, 101, 0.55) 15%, var(--ds-green-500));
+  filter: blur(clamp(48px, 6.5vw, 100px));
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-frame {
+  position: relative;
+  z-index: 1;
+  padding: 4px 4px 0 4px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, var(--ds-green-500) 0%, rgba(22, 167, 101, 0.25) 60%, #ffffff 100%);
+  box-shadow: 0 24px 64px rgba(28, 31, 30, 0.12);
+}
+
+.hero-frame-inner {
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  background: #0d1110;
+}
+
+/* ── Colored Triangle Eyebrow ── */
+.eyebrow-tri {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 8px solid currentColor;
+  flex-shrink: 0;
+}
+
+/* ── Animations ── */
+@keyframes scanBeam {
+  0% {
+    top: 4%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 86%;
+    opacity: 0;
+  }
+}
+
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 54px;
+  background: linear-gradient(180deg, transparent 0%, rgba(34, 197, 94, 0.35) 75%, rgba(22, 167, 101, 0.65) 100%);
+  border-bottom: 2px solid #18a862;
+  animation: scanBeam 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  pointer-events: none;
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.caret-blink {
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+
+@keyframes floatPin {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.float-pin {
+  animation: floatPin 4.2s ease-in-out infinite;
+}
+
+.float-pin-delay {
+  animation: floatPin 4.6s ease-in-out 1.2s infinite;
+}
+
+.float-pin-delay-2 {
+  animation: floatPin 5s ease-in-out 2.1s infinite;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 36s linear infinite;
+}
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-wrap {
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Smooth Accordion using grid-template-rows ── */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+/* ── Scroll-snap Carousel Hide Scrollbar ── */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Testimonial Highlight Mark ── */
+mark.quote-mark {
+  background: var(--home-mark);
+  color: var(--ds-ink);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* ── Footer Giant Outlined Wordmark ── */
+.footer-wordmark-clip {
+  overflow: hidden;
+  height: clamp(38px, 7.6vw, 108px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: "FLAR" 100;
+  font-weight: 450;
+  font-size: clamp(36px, 10.6vw, 152px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+/* ── Custom Studio Scrollbar ── */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #d3d7d5;
+  border-radius: 99px;
+}
